@@ -35,7 +35,7 @@ DIAGRAM_STAMP := $(DIAGRAM_DIR)/out/.plantuml-$(PLANTUML_VERSION).stamp
 KIND_NODE_IMAGE := v1.37.0
 
 # renovate: datasource=github-releases depName=zaproxy/zaproxy extractVersion=^v(?<version>.*)$
-ZAP_VERSION := 2.17.0
+ZAP_VERSION := 2.17.1
 
 # renovate: datasource=docker depName=registry.k8s.io/cloud-provider-kind/cloud-controller-manager
 CLOUD_PROVIDER_KIND_VERSION := v0.12.0
@@ -45,7 +45,7 @@ CLOUD_PROVIDER_KIND_VERSION := v0.12.0
 # `renovate-validate` fetches it on demand via `pnpm dlx`. Self-bump limited to
 # a weekly window in renovate.json (matchDepNames:["renovate"]).
 # renovate: datasource=npm depName=renovate
-RENOVATE_VERSION := 44.251.0
+RENOVATE_VERSION := 44.263.5
 
 KIND_CLUSTER_NAME := $(APP_NAME)
 K8S_NAMESPACE     := web3

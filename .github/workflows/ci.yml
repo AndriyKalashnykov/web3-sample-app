@@ -21,7 +21,7 @@ env:
   # workflow). The annotation below lets Renovate's workflow-yaml customManager
   # bump this in the same PR as the Makefile constant — no drift.
   # renovate: datasource=github-releases depName=zaproxy/zaproxy extractVersion=^v(?<version>.*)$
-  ZAP_VERSION: 2.17.0
+  ZAP_VERSION: 2.17.1
   # Smoke/DAST target host+port (the image EXPOSEs this port). `vars.*` lets an
   # operator override without editing the workflow; defaults mirror .env.example.
   APP_INTERNAL_PORT: ${{ vars.APP_INTERNAL_PORT || '8080' }}
