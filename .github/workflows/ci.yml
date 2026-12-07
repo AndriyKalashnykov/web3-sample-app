@@ -203,7 +203,7 @@ jobs:
       # GitHub Actions cache. docker/build-push-action does this internally; a raw
       # buildx invocation needs the runtime exported explicitly.
       - name: Export Actions cache runtime
-        uses: crazy-max/ghaction-github-runtime@04d248b84655b509d8c44dc1d6f990c879747487 # v4.0.0
+        uses: crazy-max/ghaction-github-runtime@878d8b7a6623bf7103d29f99dc61bf060c1253a5 # v4.1.0
 
       - name: Set up mise
         uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5.5.0
