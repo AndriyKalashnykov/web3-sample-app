@@ -2,7 +2,7 @@ import { defineConfig } from 'vite'
 import { join } from 'path'
 import react from '@vitejs/plugin-react'
 
-const resolve = (dir: string) => join(__dirname, dir)
+const resolve = (dir: string) => join(import.meta.dirname, dir)
 
 // https://vitejs.dev/config/
 export default defineConfig({
