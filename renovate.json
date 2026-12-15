@@ -10,6 +10,7 @@
     "dockerfile",
     "kubernetes",
     "mise",
+    "nodenv",
     "custom.regex"
   ],
   "kubernetes": {
@@ -47,6 +48,14 @@
       "managerFilePatterns": ["/^Makefile$/"],
       "matchStrings": [
         "# renovate: datasource=(?<datasource>[^\\s]+) depName=(?<depName>[^\\s]+)(?: extractVersion=(?<extractVersion>[^\\s]+))?(?: registryUrl=(?<registryUrl>[^\\s]+))?(?: versioning=(?<versioning>[^\\s]+))?\\n[A-Z_]+\\s*[?:]?=\\s*(?<currentValue>[^\\s]+)"
+      ]
+    },
+    {
+      "customType": "regex",
+      "description": "Update Dockerfile build-arg tool versions (e.g. COREPACK_VERSION — node >=25 images no longer bundle corepack) via inline renovate comments on the line above the ARG",
+      "managerFilePatterns": ["/^Dockerfile(\\.prod)?$/"],
+      "matchStrings": [
+        "# renovate: datasource=(?<datasource>[^\\s]+) depName=(?<depName>[^\\s]+)\\nARG [A-Z_][A-Z0-9_]*=(?<currentValue>[^\\s]+)"
       ]
     },
     {
@@ -139,7 +148,7 @@
       "groupName": "pnpm"
     },
     {
-      "description": "Group the Node version across managers. Node is mirrored in .mise.toml/.node-version (mise manager, datasource node-version, major 24) and in the node:NN FROM lines of Dockerfile/Dockerfile.prod (dockerfile manager, datasource docker, 24.16.0). Without this rule a Node bump opens independent PRs that can land separately and drift the pins (make check-node-alignment then reds CI). Placed LAST so this groupName wins for node over the Docker dependencies group.",
+      "description": "Group the Node version across managers. Node is mirrored in .mise.toml (mise manager, datasource node-version, major only), .node-version (nodenv manager, datasource node-version, major only) and in the node:NN FROM lines of Dockerfile/Dockerfile.prod (dockerfile manager, datasource docker, full version + digest). nodenv must stay in enabledManagers: without it .node-version is untracked and every Node major PR fails check-node-alignment. Without this rule a Node bump opens independent PRs that can land separately and drift the pins (make check-node-alignment then reds CI). Placed LAST so this groupName wins for node over the Docker dependencies group.",
       "matchDepNames": ["node"],
       "groupName": "Node"
     },

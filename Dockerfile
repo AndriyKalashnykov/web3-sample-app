@@ -1,7 +1,13 @@
 # https://hub.docker.com/_/node/tags
-FROM node:24.24.0-alpine@sha256:0b019592717d952c939500c73f855a8441f7b6d0b9ad4b4cdcaf086c7de477c4
+FROM node:26.15.0-alpine@sha256:86e5f875d14818ce8131f24a3e8936c20694140045b8f03b645e60534852424e
 RUN apk --no-cache add git
-RUN corepack enable pnpm
+# Node >=25 no longer bundles corepack: install it pinned from npm, then let it
+# provision the pnpm version declared in package.json "packageManager".
+# renovate: datasource=npm depName=corepack
+ARG COREPACK_VERSION=0.37.0
+RUN npm install -g --no-fund --no-audit corepack@${COREPACK_VERSION} \
+ && npm cache clean --force \
+ && corepack enable pnpm
 
 WORKDIR /app
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
