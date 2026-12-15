@@ -21,7 +21,7 @@ Ships a **four-layer test pyramid** (Vitest unit/component + real-RPC integratio
 | Web3 | viem 2 (`createPublicClient`, `http`, `readContract`, `parseAbi`) |
 | i18n | i18next + react-i18next (English bundled) |
 | Testing | Vitest 4, React Testing Library, jsdom, Playwright (Chromium) |
-| Container | Builder: `node:24-alpine`; runtime: `caddy:2-alpine` — exact tags and digests are pinned in `Dockerfile.prod` (port 8080, runs as UID 1000; `cap_net_bind_service` stripped from the binary so it execs cleanly under `securityContext.capabilities.drop:[ALL]`) |
+| Container | Builder: `node:26-alpine`; runtime: `caddy:2-alpine` — exact tags and digests are pinned in `Dockerfile.prod` (port 8080, runs as UID 1000; `cap_net_bind_service` stripped from the binary so it execs cleanly under `securityContext.capabilities.drop:[ALL]`) |
 | Orchestration | Kubernetes (manifests under `k8s/`); local KinD via Makefile |
 | CI/CD | GitHub Actions, Renovate (PR automerge on green CI) |
 | Code quality | Prettier, hadolint, Trivy (fs+config), gitleaks |
