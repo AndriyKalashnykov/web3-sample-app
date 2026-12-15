@@ -104,6 +104,11 @@
   ],
   "packageRules": [
     {
+      "description": "CAP plantuml/plantuml at 1.2026.9. From 1.2026.10 PlantUML renders a 'variable declared without $' deprecation banner INTO every C4 diagram, because C4-PlantUML v2.14.0 (latest release) declares NEW_C4_STYLE/ROUNDED_STYLE/NO_LAY_ROTATE without '$'. It cannot be suppressed from our .puml sources (pre-declaring the $-forms was tested: banner persists). REMOVE this rule once a C4-PlantUML release ships the fix (upstream issue plantuml-stdlib/C4-PlantUML#423, fix PR #422), bumping the !include version in docs/diagrams/*.puml and PLANTUML_VERSION together, then `make diagrams` and check the PNGs have no yellow banner. Docker versioning does not support ranges, hence the regex.",
+      "matchDepNames": ["plantuml/plantuml"],
+      "allowedVersions": "/^1\\.2026\\.[0-9]$/"
+    },
+    {
       "description": "Wait 3 days before automerging major updates",
       "matchUpdateTypes": ["major"],
       "minimumReleaseAge": "3 days"
